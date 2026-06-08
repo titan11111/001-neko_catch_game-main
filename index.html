@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>猫キャッチゲーム</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-container">
+    <div class="header">
+      <h1>🐱 猫キャッチゲーム 🐱</h1>
+      <div class="score-board">
+        <div><span class="label">スコア</span><span id="score">0</span></div>
+        <div><span class="label">最高</span><span id="highScore">0</span></div>
+        <div><span class="label">Lv</span><span id="level">1</span></div>
+        <div><span class="label">ライフ</span><span id="lives">3</span></div>
+        <div><span class="label">時間</span><span id="time">60</span>秒</div>
+      </div>
+    </div>
+
+    <div class="game-area" id="gameArea">
+      <div class="basket" id="basket">🧺</div>
+      <div class="combo-display" id="comboDisplay"></div>
+      <div class="banner" id="banner"></div>
+
+      <div class="overlay" id="startOverlay">
+        <div class="big-emoji">🐱</div>
+        <h2>猫キャッチゲーム</h2>
+        <p>落ちてくる猫を🧺でキャッチ！<br>連続キャッチでコンボ倍率アップ。</p>
+        <div class="hint-grid">
+          <span>🐱 +10点</span><span>🏆 ボーナス連鎖</span>
+          <span>⚡ スピード</span><span>💣 ライフ−1</span>
+          <span>🐶 −20点</span><span>🧊 スロー</span>
+          <span>🌧️ 視界減少</span><span>❤️ ライフ回復</span>
+        </div>
+        <button class="btn" id="startBtn">ゲーム開始</button>
+      </div>
+
+      <div class="overlay" id="pauseOverlay" style="display: none;">
+        <div class="big-emoji">⏸️</div>
+        <h2>一時停止中</h2>
+        <p>かごを動かすと指で隠れない位置に表示されます。</p>
+        <button class="btn" id="resumeBtn">再開する</button>
+      </div>
+
+      <div class="countdown" id="countdown" style="display: none;"></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" id="pauseBtn" style="display: none;">一時停止</button>
+      <button class="btn" id="resetBtn">リセット</button>
+    </div>
+
+    <div class="game-over" id="gameOver" style="display: none;">
+      <h2>ゲーム終了！</h2>
+      <p>最終スコア: <span id="finalScore">0</span></p>
+      <p>最大コンボ: <span id="finalCombo">0</span> ／ 到達Lv: <span id="finalLevel">1</span></p>
+      <p id="highScoreMsg"></p>
+      <button class="btn" id="restartBtn">もう一度プレイ</button>
+    </div>
+
+    <div class="instructions">
+      <h3>🎮 遊び方</h3>
+      <p>🐱 猫をキャッチして +10点。連続キャッチでコンボ倍率が上がります。</p>
+      <p>🏆 金の猫は連鎖ボーナス。⚡ スピード、❤️ はライフ回復。</p>
+      <p>💣 爆弾はライフ−1、🐶 犬は−20点。落としすぎ＆危険物でコンボはリセット。</p>
+      <p>🧊 アイスはスロー、🌧️ 雨は視界減少。時間経過でレベルが上がり難しくなります。</p>
+    </div>
+  </div>
+
+  <!-- 埋め込み音声ファイル -->
+  <audio id="catSound1" preload="auto">
+    <source src="neko1.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="catSound2" preload="auto">
+    <source src="neko2.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="catSound3" preload="auto">
+    <source src="neko3.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="catSound4" preload="auto">
+    <source src="nekoikaku.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
