@@ -103,10 +103,12 @@ class CatCatchGame {
         // タッチ操作（指でかごが隠れないよう少し上に表示）
         this.gameArea.addEventListener('touchmove', e => {
             e.preventDefault();
-            this.moveBasket(e.touches[0]);
+            if (e.touches[0]) this.moveBasket(e.touches[0]);
         }, { passive: false });
 
         this.gameArea.addEventListener('touchstart', e => {
+            // ボタンタップのときは preventDefault しない（click イベントを妨害しないため）
+            if (e.target.closest('button')) return;
             e.preventDefault();
             if (e.touches[0]) this.moveBasket(e.touches[0]);
         }, { passive: false });
